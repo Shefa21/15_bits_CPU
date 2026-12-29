@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="carrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+    <style>
+      .box { stroke: #334155; stroke-width: 1.5; }
+      .label { font-weight: 600; fill: #0f172a; text-anchor: middle; }
+      .small { font-size: 11.5px; fill: #475569; text-anchor: middle; }
+      .wire { stroke: #475569; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .line { stroke: #475569; stroke-width: 1.8; fill: none; }
+      .ctrl { stroke: #16a34a; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; marker-end: url(#carrow); }
+      .wlabel { font-size: 11.5px; fill: #475569; }
+      .clabel { font-size: 11.5px; fill: #16a34a; }
+    </style>
+  </defs>
+  <rect width="980" height="420" fill="#ffffff"/>
+
+  <!-- control unit -->
+  <rect class="box" x="300" y="14" width="560" height="64" rx="8" fill="#bbf7d0"/>
+  <text class="label" x="580" y="37">Control unit + ALU control</text>
+  <text class="small" x="580" y="55">reads the opcode and function code, then sets RegDst, ALUSrc, MemtoReg, RegWrite,</text>
+  <text class="small" x="580" y="70">MemRead, MemWrite, Branch, Jump and the ALU operation</text>
+
+  <!-- next PC -->
+  <rect class="box" x="20" y="98" width="180" height="40" rx="8" fill="#e2e8f0"/>
+  <text class="small" x="110" y="115">next PC: PC + 1,</text>
+  <text class="small" x="110" y="130">or the beq / jmp target</text>
+
+  <!-- main path -->
+  <rect class="box" x="30" y="190" width="80" height="70" rx="8" fill="#e2e8f0"/>
+  <text class="label" x="70" y="222">PC</text>
+  <text class="small" x="70" y="241">program counter</text>
+
+  <rect class="box" x="150" y="175" width="110" height="100" rx="8" fill="#fde68a"/>
+  <text class="label" x="205" y="218">ROM</text>
+  <text class="small" x="205" y="237">instructions</text>
+
+  <rect class="box" x="320" y="165" width="140" height="120" rx="8" fill="#fbcfe8"/>
+  <text class="label" x="390" y="215">Register file</text>
+  <text class="small" x="390" y="234">r0 – r7</text>
+
+  <rect class="box" x="500" y="258" width="90" height="40" rx="8" fill="#e2e8f0"/>
+  <text class="small" x="545" y="275">immediate</text>
+  <text class="small" x="545" y="290">extend</text>
+
+  <rect class="box" x="630" y="175" width="120" height="100" rx="8" fill="#bfdbfe"/>
+  <text class="label" x="690" y="212">ALU</text>
+  <text class="small" x="690" y="231">and · xor · sub</text>
+  <text class="small" x="690" y="246">add · or</text>
+  <text class="small" x="690" y="261">+ zero flag</text>
+
+  <rect class="box" x="800" y="175" width="100" height="100" rx="8" fill="#fde68a"/>
+  <text class="label" x="850" y="218">RAM</text>
+  <text class="small" x="850" y="237">data</text>
+
+  <!-- datapath wires -->
+  <path class="wire" d="M110,225 H148"/>
+  <path class="wire" d="M260,225 H318"/>
+  <text class="wlabel" x="268" y="216">fields</text>
+  <path class="wire" d="M290,225 V278 H498"/>
+  <text class="wlabel" x="296" y="296">imm (6 bits)</text>
+  <path class="wire" d="M460,205 H628"/>
+  <text class="wlabel" x="530" y="198">rs</text>
+  <path class="wire" d="M460,245 H628"/>
+  <text class="wlabel" x="530" y="238">rt</text>
+  <path class="wire" d="M590,278 H610 V265 H628"/>
+  <text class="wlabel" x="596" y="312">ALUSrc: rt or imm</text>
+  <path class="wire" d="M750,215 H798"/>
+  <text class="wlabel" x="754" y="207">address</text>
+  <path class="wire" d="M460,255 H480 V338 H850 V277"/>
+  <text class="wlabel" x="640" y="333">rt → data to store (sw)</text>
+
+  <!-- write back -->
+  <path class="line" d="M900,225 H945 V355"/>
+  <path class="line" d="M770,215 V355"/>
+  <path class="wire" d="M945,355 H390 V287"/>
+  <text class="wlabel" x="470" y="372">write-back: ALU result or RAM data (MemtoReg), into rd or rt (RegDst)</text>
+
+  <!-- next-PC wiring -->
+  <path class="wire" d="M70,190 V140"/>
+  <path class="wire" d="M20,118 H10 V225 H28"/>
+  <path class="wire" d="M690,175 V158 H150 V140"/>
+  <text class="wlabel" x="420" y="152">zero flag (for beq)</text>
+
+  <!-- control wires -->
+  <path class="ctrl" d="M215,175 V46 H298"/>
+  <text class="clabel" x="222" y="40">opcode, function</text>
+  <path class="ctrl" d="M400,78 V163"/>
+  <path class="ctrl" d="M700,78 V173"/>
+  <path class="ctrl" d="M850,78 V173"/>
+
+  <!-- NOP -->
+  <rect class="box" x="60" y="300" width="200" height="44" rx="8" fill="#fee2e2"/>
+  <text class="small" x="160" y="318">NOP detector: instruction = 0</text>
+  <text class="small" x="160" y="334">→ block register and memory writes</text>
+  <path class="wire" d="M180,275 V298"/>
+
+  <text x="490" y="405" text-anchor="middle" font-size="12" fill="#64748b">Single-cycle datapath: fetch, decode, execute, memory access and write-back all happen in one clock cycle.</text>
+</svg>
