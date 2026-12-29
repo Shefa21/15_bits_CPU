@@ -151,4 +151,4 @@ docs/                animation and datapath diagram
 
 ## Authors
 
-Shefa Tabassum and Easfiah Hossain Lamia.
+Shefa Tabassum 
